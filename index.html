@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Paldea Games — Pedidos</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0d0f;--surface:#15151a;--surface2:#1e1e26;--border:rgba(255,255,255,0.08);--border-strong:rgba(255,255,255,0.15);--accent:#e8ff47;--accent-dim:rgba(232,255,71,0.12);--accent-text:#0d0d0f;--text:#f0f0f0;--text-muted:#888;--text-soft:#bbb;--red:#ff4d4d;--green:#47ffb2;--green-dim:rgba(71,255,178,0.1);--blue:#47b8ff;--blue-dim:rgba(71,184,255,0.1);--gold:#e8c84a;--radius:12px;--radius-sm:8px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;min-height:100vh;line-height:1.6}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;min-height:100vh;line-height:1.6}
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
 .page{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px 80px}
 .header{padding:48px 0 32px;text-align:center}
@@ -58,14 +58,15 @@ label .req{color:var(--red);margin-left:2px}
 .product-price{font-family:'Syne',sans-serif;font-weight:800;font-size:11px;color:var(--accent);white-space:nowrap;flex-shrink:0}
 @media(max-width:600px){.product-top-row{flex-direction:column;gap:2px}.product-price{font-size:12px}.product-name{-webkit-line-clamp:unset;overflow:visible;display:block}}
 .product-desc{font-size:10px;color:var(--text-muted);line-height:1.4}
-/* QTY always visible */
-.product-qty{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
-.qty-label{font-size:12px;color:var(--text-muted);flex:1}
-.qty-controls{display:flex;align-items:center;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-sm);overflow:hidden}
-.qty-btn{width:28px;height:28px;background:none;border:none;color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;font-family:'DM Sans',sans-serif}
-.qty-btn:hover{background:rgba(255,255,255,.06)}
+/* ADD TO CART pill */
+.product-qty{display:flex;align-items:center;gap:6px;margin-top:8px;padding:5px 6px 5px 13px;background:rgba(232,255,71,.07);border:1px solid rgba(232,255,71,.28);border-radius:999px}
+.qty-label{font-size:12px;color:var(--text);font-weight:600;flex:1;line-height:1.25}
+.qty-controls{display:flex;align-items:center;background:var(--bg);border:1px solid var(--border-strong);border-radius:999px;overflow:hidden;flex-shrink:0}
+.qty-btn{width:30px;height:30px;background:none;border:none;color:var(--accent);font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;font-family:'Inter',sans-serif}
+.qty-btn:hover{background:rgba(232,255,71,.18)}
 .qty-btn:disabled{opacity:.3;cursor:not-allowed}
-.qty-val{min-width:30px;text-align:center;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--accent);border-left:1px solid var(--border);border-right:1px solid var(--border);padding:0 4px;line-height:28px}
+.qty-val{min-width:26px;text-align:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:var(--accent);padding:0 2px;line-height:30px}
+.product-item.in-cart{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 4px 16px rgba(232,255,71,.14)}
 /* SUMMARY */
 .summary-card{background:var(--surface2);border:1px solid var(--accent);border-radius:var(--radius);padding:20px;margin-bottom:24px}
 .summary-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
@@ -120,12 +121,12 @@ label .req{color:var(--red);margin-left:2px}
 /* CHECKOUT inside drawer */
 .ck-field{margin-bottom:14px}
 .ck-field label{display:block;font-size:.78rem;color:var(--text-muted);margin-bottom:5px;font-weight:600}
-.ck-field input,.ck-field select{width:100%;background:var(--surface2);border:1px solid rgba(255,255,255,.15);color:var(--text);padding:10px 12px;border-radius:var(--radius-sm);font-size:15px;outline:none;font-family:'DM Sans',sans-serif}
+.ck-field input,.ck-field select{width:100%;background:var(--surface2);border:1px solid rgba(255,255,255,.15);color:var(--text);padding:10px 12px;border-radius:var(--radius-sm);font-size:15px;outline:none;font-family:'Inter',sans-serif}
 .ck-field input:focus,.ck-field select:focus{border-color:var(--accent)}
 .ck-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:480px){.ck-row2{grid-template-columns:1fr}}
 .ck-toggle-group{display:flex;gap:8px;margin-bottom:6px}
-.ck-toggle-btn{flex:1;padding:11px;background:var(--surface2);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);color:var(--text-muted);font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
+.ck-toggle-btn{flex:1;padding:11px;background:var(--surface2);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);color:var(--text-muted);font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
 .ck-toggle-btn.active-retiro{background:rgba(71,255,178,.1);border-color:var(--green);color:var(--green)}
 .ck-toggle-btn.active-envio{background:rgba(124,92,191,.15);border-color:#7c5cbf;color:#b89cf0}
 .ck-section-retiro,.ck-section-envio{display:none}
@@ -135,13 +136,13 @@ label .req{color:var(--red);margin-left:2px}
 .ck-retiro-link{display:inline-flex;align-items:center;gap:4px;color:var(--green);font-size:.78rem;text-decoration:none;margin-top:6px;font-weight:600}
 .ck-retiro-link:hover{text-decoration:underline}
 .ck-addr-tabs{display:flex;gap:6px;background:var(--surface);border-radius:8px;padding:3px;margin-bottom:12px}
-.ck-addr-tab{flex:1;padding:7px;text-align:center;font-size:.78rem;border-radius:6px;cursor:pointer;border:1px solid transparent;background:none;color:var(--text-muted);font-weight:600;font-family:'DM Sans',sans-serif}
+.ck-addr-tab{flex:1;padding:7px;text-align:center;font-size:.78rem;border-radius:6px;cursor:pointer;border:1px solid transparent;background:none;color:var(--text-muted);font-weight:600;font-family:'Inter',sans-serif}
 .ck-addr-tab.active{background:rgba(232,200,74,.14);border:1px solid var(--gold);color:var(--gold)}
 .ck-sec-dom,.ck-sec-suc{display:none}
 .ck-sec-dom.show,.ck-sec-suc.show{display:block}
 .ck-divider{border-top:1px solid rgba(255,255,255,.08);margin:16px 0 14px}
 .ck-title{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:var(--gold);margin-bottom:10px}
-.ck-back{background:none;border:1px solid rgba(255,255,255,.15);color:var(--text-muted);padding:9px 14px;border-radius:var(--radius-sm);cursor:pointer;font-size:.82rem;font-family:'DM Sans',sans-serif}
+.ck-back{background:none;border:1px solid rgba(255,255,255,.15);color:var(--text-muted);padding:9px 14px;border-radius:var(--radius-sm);cursor:pointer;font-size:.82rem;font-family:'Inter',sans-serif}
 .ck-back:hover{color:var(--text)}
 .ck-submit{flex:1;padding:13px;background:var(--accent);color:var(--accent-text);border:none;border-radius:var(--radius-sm);font-family:'Syne',sans-serif;font-size:.92rem;font-weight:800;cursor:pointer}
 .ck-submit:disabled{opacity:.5;cursor:not-allowed}
@@ -149,13 +150,13 @@ label .req{color:var(--red);margin-left:2px}
 .ck-wrap{display:flex;align-items:center;background:var(--surface2);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);overflow:hidden}
 .ck-wrap:focus-within{border-color:var(--accent)}
 .ck-prefix{padding:10px 12px;color:var(--text-muted);font-size:.88rem;background:rgba(0,0,0,.2);border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;flex-shrink:0}
-.ck-wrap input{border:none;background:transparent;flex:1;padding:10px 12px;color:var(--text);font-size:15px;outline:none;font-family:'DM Sans',sans-serif}
+.ck-wrap input{border:none;background:transparent;flex:1;padding:10px 12px;color:var(--text);font-size:15px;outline:none;font-family:'Inter',sans-serif}
 .success-box{text-align:center;padding:40px 20px}
 .success-box .ok-icon{font-size:2.4rem;margin-bottom:10px}
 .success-box h3{font-family:'Syne',sans-serif;color:var(--accent);font-size:1.05rem;margin-bottom:8px}
 .success-box p{font-size:.85rem;color:var(--text-muted);line-height:1.6}
 /* INFO BTN */
-.info-btn{display:inline-flex;align-items:center;gap:6px;margin-left:10px;background:none;border:1.5px solid rgba(232,255,71,.3);color:var(--accent);border-radius:999px;padding:3px 12px 3px 8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;vertical-align:middle}
+.info-btn{display:inline-flex;align-items:center;gap:6px;margin-left:10px;background:none;border:1.5px solid rgba(232,255,71,.3);color:var(--accent);border-radius:999px;padding:3px 12px 3px 8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;vertical-align:middle}
 .info-btn:hover{background:rgba(232,255,71,.1);border-color:var(--accent)}
 .info-btn .info-icon{width:16px;height:16px;background:var(--accent);color:var(--accent-text);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
 .info-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;align-items:center;justify-content:center;padding:20px}
@@ -214,7 +215,7 @@ label .req{color:var(--red);margin-left:2px}
               <div class="product-top-row"><div class="product-name">Pack 55 cartas</div><div class="product-price">$5.500</div></div>
               <div class="product-desc">Comunes, infrecuentes y raras · inglés/español · sin repetir</div>
               <div class="product-qty">
-                <span class="qty-label">Cantidad</span>
+                <span class="qty-label">Agregar al carrito</span>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="event.stopPropagation();cambiarQtyProd(this,-1)">−</button>
                   <div class="qty-val">0</div>
@@ -232,7 +233,7 @@ label .req{color:var(--red);margin-left:2px}
               <div class="product-top-row"><div class="product-name">Pack 55 + HIT ⚡</div><div class="product-price">$8.500</div></div>
               <div class="product-desc">Pack 55 más una carta de alta rareza (V, ex, Full Art...)</div>
               <div class="product-qty">
-                <span class="qty-label">Cantidad</span>
+                <span class="qty-label">Agregar al carrito</span>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="event.stopPropagation();cambiarQtyProd(this,-1)">−</button>
                   <div class="qty-val">0</div>
@@ -250,7 +251,7 @@ label .req{color:var(--red);margin-left:2px}
               <div class="product-top-row"><div class="product-name">Pack 20 holográficas</div><div class="product-price">$5.000</div></div>
               <div class="product-desc">20 holográficas · inglés/español · sin repetir</div>
               <div class="product-qty">
-                <span class="qty-label">Cantidad</span>
+                <span class="qty-label">Agregar al carrito</span>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="event.stopPropagation();cambiarQtyProd(this,-1)">−</button>
                   <div class="qty-val">0</div>
@@ -268,7 +269,7 @@ label .req{color:var(--red);margin-left:2px}
               <div class="product-top-row"><div class="product-name">Pack 20 holo + HIT ⚡</div><div class="product-price">$8.000</div></div>
               <div class="product-desc">20 holográficas más una carta de alta rareza</div>
               <div class="product-qty">
-                <span class="qty-label">Cantidad</span>
+                <span class="qty-label">Agregar al carrito</span>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="event.stopPropagation();cambiarQtyProd(this,-1)">−</button>
                   <div class="qty-val">0</div>
@@ -286,7 +287,7 @@ label .req{color:var(--red);margin-left:2px}
               <div class="product-top-row"><div class="product-name">Pack 20 reverse</div><div class="product-price">$5.000</div></div>
               <div class="product-desc">Brillo completo en toda la carta · sin repetir</div>
               <div class="product-qty">
-                <span class="qty-label">Cantidad</span>
+                <span class="qty-label">Agregar al carrito</span>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="event.stopPropagation();cambiarQtyProd(this,-1)">−</button>
                   <div class="qty-val">0</div>
@@ -304,7 +305,7 @@ label .req{color:var(--red);margin-left:2px}
               <div class="product-top-row"><div class="product-name">Pack 20 reverse + HIT ⚡</div><div class="product-price">$8.000</div></div>
               <div class="product-desc">20 reverse más una carta de alta rareza</div>
               <div class="product-qty">
-                <span class="qty-label">Cantidad</span>
+                <span class="qty-label">Agregar al carrito</span>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="event.stopPropagation();cambiarQtyProd(this,-1)">−</button>
                   <div class="qty-val">0</div>
@@ -322,7 +323,7 @@ label .req{color:var(--red);margin-left:2px}
               <div class="product-top-row"><div class="product-name">Pack 50 entrenadores</div><div class="product-price">$5.000</div></div>
               <div class="product-desc">Entrenadores, objeto, estadio y herramienta</div>
               <div class="product-qty">
-                <span class="qty-label">Cantidad</span>
+                <span class="qty-label">Agregar al carrito</span>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="event.stopPropagation();cambiarQtyProd(this,-1)">−</button>
                   <div class="qty-val">0</div>
@@ -340,7 +341,7 @@ label .req{color:var(--red);margin-left:2px}
               <div class="product-top-row"><div class="product-name">Pack 55 One Piece</div><div class="product-price">$7.500</div></div>
               <div class="product-desc">55 cartas de One Piece · sin repetir · originales</div>
               <div class="product-qty">
-                <span class="qty-label">Cantidad</span>
+                <span class="qty-label">Agregar al carrito</span>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="event.stopPropagation();cambiarQtyProd(this,-1)">−</button>
                   <div class="qty-val">0</div>
@@ -358,7 +359,7 @@ label .req{color:var(--red);margin-left:2px}
               <div class="product-top-row"><div class="product-name">10 cartas HIT 🔥</div><div class="product-price">$24.990</div></div>
               <div class="product-desc">V, VMAX, EX, ex, Full Art, Hyper Rare y más</div>
               <div class="product-qty">
-                <span class="qty-label">Cantidad</span>
+                <span class="qty-label">Agregar al carrito</span>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="event.stopPropagation();cambiarQtyProd(this,-1)">−</button>
                   <div class="qty-val">0</div>
@@ -394,7 +395,7 @@ label .req{color:var(--red);margin-left:2px}
     <p>Te contactaremos pronto por Instagram para coordinar el pago y la entrega.</p>
     <p style="margin-top:8px;font-size:13px;color:var(--text-muted);">Nos contactaremos contigo pronto 👌</p>
     <div class="success-order" id="successOrder"></div>
-    <button onclick="location.reload()" style="margin-top:20px;background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:var(--text-soft);font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 20px;cursor:pointer;">Hacer otro pedido</button>
+    <button onclick="location.reload()" style="margin-top:20px;background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:var(--text-soft);font-family:'Inter',sans-serif;font-size:13px;padding:10px 20px;cursor:pointer;">Hacer otro pedido</button>
   </div>
 </div>
 
@@ -412,8 +413,7 @@ label .req{color:var(--red);margin-left:2px}
         <span class="cart-total-label">Total</span>
         <span class="cart-total-val" id="cart-total">$0</span>
       </div>
-      <button class="cart-ig-btn" id="cart-checkout-btn" onclick="irACheckout()" style="display:block;width:100%;border:none;">Continuar pedido</button>
-      <div class="cart-note">Completa tus datos y te contactamos por Instagram para coordinar el pago.</div>
+      <div class="cart-note">Agrega productos y el formulario aparecerá acá mismo para completar tu pedido.</div>
     </div>
   </div>
 </div>
@@ -453,6 +453,7 @@ function cambiarQtyProd(btn,delta){
   if(v<0) v=0;
   if(v>max) v=max;
   valEl.textContent=v;
+  prod.classList.toggle('in-cart',v>0);
   var id=prod.dataset.id;
   var nombre=prod.dataset.product;
   var precio=parseInt(prod.dataset.price);
@@ -508,16 +509,14 @@ function renderVistaCarrito(){
   document.getElementById('cart-head-title').textContent='Tu carrito';
   var body=document.getElementById('cart-body');
   var footer=document.getElementById('cart-footer-zone');
-  footer.style.display='block';
   if(!CARRITO.length){
-    body.innerHTML='<div class="cart-empty">Tu carrito está vacío.</div>';
+    footer.style.display='block';
+    body.innerHTML='<div class="cart-empty">Tu carrito está vacío.<br>Agrega packs desde la página para empezar tu pedido.</div>';
     document.getElementById('cart-total').textContent='$0';
-    document.getElementById('cart-checkout-btn').style.display='none';
-    footer.querySelector('.cart-note').style.display='none';
     return;
   }
-  document.getElementById('cart-checkout-btn').style.display='block';
-  footer.querySelector('.cart-note').style.display='block';
+  footer.style.display='none';
+  var prevState=(document.getElementById('ckInlineForm')&&CHECKOUT_VIEW==='cart')?guardarCamposCK():null;
   var total=0,h='';
   CARRITO.forEach(function(c){
     var sub=c.precio*c.qty;total+=sub;
@@ -537,8 +536,15 @@ function renderVistaCarrito(){
       +'<button class="cart-remove" onclick="quitarCarrito(\''+c.id+'\')">✕</button>'
       +'</div>';
   });
+  h+='<div class="cart-total" style="margin:16px 2px 2px;"><span class="cart-total-label">Total del pedido</span><span class="cart-total-val">$'+total.toLocaleString('es-CL')+'</span></div>';
+  h+='<div class="cart-note" style="margin-top:6px;text-align:left;">Completa tus datos acá mismo 👇 y te contactamos por Instagram para coordinar el pago.</div>';
+  h+='<div class="ck-divider"></div>';
+  h+='<div id="ckInlineForm"></div>';
   body.innerHTML=h;
-  document.getElementById('cart-total').textContent='$'+total.toLocaleString('es-CL');
+  document.getElementById('ckInlineForm').innerHTML=formularioCKHTML()
+    +'<button class="ck-submit" id="ck-submit" onclick="enviarPedidoCK()" style="width:100%;margin-top:6px;">Enviar pedido</button>';
+  ckEntregaMode='';ckDireccionMode='domicilio';
+  restaurarCamposCK(prevState);
 }
 
 function cambiarQtyCarrito(id,delta){
@@ -563,17 +569,15 @@ function sincronizarGridDesdeCarrito(id,qty){
   var el=document.querySelector('[data-id="'+id+'"]');
   if(!el) return;
   el.querySelector('.qty-val').textContent=qty;
+  el.classList.toggle('in-cart',qty>0);
 }
 
 function irACheckout(){if(!CARRITO.length) return;CHECKOUT_VIEW='form';renderCarritoPanel();}
 function volverAlCarrito(){CHECKOUT_VIEW='cart';renderCarritoPanel();}
 
-function renderVistaFormulario(){
-  document.getElementById('cart-head-title').textContent='Tus datos';
-  document.getElementById('cart-footer-zone').style.display='none';
-  var body=document.getElementById('cart-body');
-  body.innerHTML=
-    '<div class="ck-field"><label>Nombre y apellido <span class="req">*</span></label>'
+function formularioCKHTML(){
+  return '<div class="ck-title">📋 Completa tus datos</div>'
+    +'<div class="ck-field"><label>Nombre y apellido <span class="req">*</span></label>'
     +'<input type="text" id="ck-nombre" placeholder="Ej: María González">'
     +'<div class="field-error" id="err-ck-nombre">Ingresa tu nombre y apellido.</div></div>'
     +'<div class="ck-field"><label>Usuario de Instagram <span class="req">*</span></label>'
@@ -616,7 +620,7 @@ function renderVistaFormulario(){
     +'<div class="ck-field"><label>Correo de envío <span class="req">*</span></label>'
     +'<div style="display:flex;gap:8px;align-items:center;">'
     +'<input type="email" id="ck-correo" placeholder="tu@correo.cl" style="flex:1;margin-bottom:0;">'
-    +'<button type="button" onclick="usarMismoCorreoCK()" style="white-space:nowrap;font-size:.68rem;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:var(--surface2);color:var(--text-muted);cursor:pointer;font-family:\'DM Sans\',sans-serif;flex-shrink:0;">Usar el mismo</button>'
+    +'<button type="button" onclick="usarMismoCorreoCK()" style="white-space:nowrap;font-size:.68rem;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:var(--surface2);color:var(--text-muted);cursor:pointer;font-family:\'Inter\',sans-serif;flex-shrink:0;">Usar el mismo</button>'
     +'</div>'
     +'<div class="field-error" id="err-ck-correo">Correo inválido.</div></div>'
     +'</div>'
@@ -643,11 +647,35 @@ function renderVistaFormulario(){
     +'<div class="ck-field"><label>Ciudad <span class="req">*</span></label><input type="text" id="ck-ciudadSuc2" placeholder="Santiago"><div class="field-error" id="err-ck-ciudadSuc2">Ingresa tu ciudad.</div></div>'
     +'</div></div>'
     +'</div>'
-    +'<div class="ck-row-btns">'
-    +'<button class="ck-back" onclick="volverAlCarrito()">← Volver</button>'
-    +'<button class="ck-submit" id="ck-submit" onclick="enviarPedidoCK()">Enviar pedido</button>'
-    +'</div>';
+    ;
+}
+function renderVistaFormulario(){
+  document.getElementById('cart-head-title').textContent='Tus datos';
+  document.getElementById('cart-footer-zone').style.display='none';
+  document.getElementById('cart-body').innerHTML=formularioCKHTML()
+    +'<div class="ck-row-btns"><button class="ck-back" onclick="volverAlCarrito()">← Volver</button><button class="ck-submit" id="ck-submit" onclick="enviarPedidoCK()">Enviar pedido</button></div>';
   ckEntregaMode='';ckDireccionMode='domicilio';
+}
+var CK_FIELD_IDS=['ck-nombre','ck-usuario','ck-correo-base','ck-retiroDia','ck-retiroHora','ck-rut','ck-celular','ck-correo','ck-dir','ck-dirNum','ck-dirDepto','ck-ciudad','ck-dirCiudad','ck-nomSuc','ck-sucursal','ck-ciudadSuc','ck-ciudadSuc2'];
+function guardarCamposCK(){
+  var v={};
+  CK_FIELD_IDS.forEach(function(id){var e=document.getElementById(id);if(e)v[id]=e.value;});
+  return {v:v,entrega:ckEntregaMode,dir:ckDireccionMode,horas:(function(){var e=document.getElementById('ck-retiroHora');return e?e.innerHTML:'';})()};
+}
+function restaurarCamposCK(s){
+  if(!s)return;
+  var horasCargadas=!!(document.getElementById('ck-retiroHora')&&document.getElementById('ck-retiroHora').options.length>1);
+  CK_FIELD_IDS.forEach(function(id){
+    var e=document.getElementById(id);
+    if(!e)return;
+    if(id==='ck-retiroHora'){
+      if(horasCargadas&&s.v[id])e.value=s.v[id];
+      else if(s.horas)e.innerHTML=s.horas;
+      if(s.v[id])e.value=s.v[id];
+    } else if(s.v[id]!==undefined){e.value=s.v[id];}
+  });
+  if(s.entrega)setEntregaCK(s.entrega);
+  if(s.dir)setDireccionCK(s.dir);
 }
 
 function actualizarHorasRetiro(){
