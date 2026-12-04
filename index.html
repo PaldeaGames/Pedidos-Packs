@@ -16,18 +16,15 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .header h1 span{color:var(--accent)}
 .header p{color:var(--text-muted);font-size:14px;max-width:380px;margin:0 auto}
 .notice-bar{display:flex;align-items:center;gap:10px;background:var(--accent-dim);border:1px solid rgba(37,99,235,0.2);border-radius:var(--radius-sm);padding:10px 14px;margin:20px 0 0;font-size:13px;color:var(--accent)}
-.notice-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.notice-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
 /* CART BTN */
 .head-cart-btn{position:fixed;top:14px;right:16px;z-index:160;background:var(--accent);color:var(--accent-text);border:none;border-radius:50px;padding:10px 16px 10px 14px;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 2px 12px rgba(37,99,235,.3);transition:all .2s}
-.head-cart-btn:hover{transform:translateY(-1px);box-shadow:0 4px 18px rgba(37,99,235,.45)}
+.head-cart-btn:hover{box-shadow:0 4px 18px rgba(37,99,235,.45)}
 .head-cart-btn svg{width:19px;height:19px;flex-shrink:0}
 .head-cart-btn .cart-count{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;padding:0 5px;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;border:2px solid var(--bg);line-height:1}
 .head-cart-btn .cart-count.zero{display:none}
 /* STEPS */
-.step{margin-bottom:24px;animation:fadeUp .4s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.step:nth-child(1){animation-delay:.05s}.step:nth-child(2){animation-delay:.1s}.step:nth-child(3){animation-delay:.15s}
+.step{margin-bottom:24px}
 .step-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .step-num{width:28px;height:28px;border-radius:50%;background:var(--surface2);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:var(--accent);flex-shrink:0}
 .step-title{font-family:'Inter',sans-serif;font-size:16px;font-weight:700;color:var(--text)}
@@ -37,21 +34,36 @@ label .req{color:var(--red);margin-left:2px}
 /* PRODUCTS */
 .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media(max-width:600px){.products-grid{grid-template-columns:repeat(2,1fr)}}
-.product-item{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius);padding:0;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;user-select:none;overflow:hidden;position:relative}
-.product-item:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.product-item{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius);padding:0;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,background .2s;user-select:none;overflow:hidden;position:relative}
+.product-item:hover{border-color:var(--border-strong)}
 
 
-.product-item.selected 
-
-.product-item.selected 
 .product-thumb-wrap{width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--surface);flex-shrink:0;position:relative}
-.product-thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
-.product-thumb:hover{transform:scale(1.04)}
-.img-zoom-container{position:relative;width:100%;height:100%}.img-zoom-container .product-thumb{width:100%;height:100%;object-fit:cover;display:block}.zoom-eye{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:rgba(13,13,15,.75);border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;opacity:0;transition:opacity .2s,transform .2s,box-shadow .2s;pointer-events:auto;box-shadow:0 0 12px rgba(37,99,235,.4)}
-.zoom-eye svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(37,99,235,.8))}
-.zoom-eye:hover{transform:translate(-50%,-50%) scale(1.12);box-shadow:0 0 20px rgba(37,99,235,.7)}
-.product-thumb-wrap:hover .zoom-eye{opacity:1}.img-zoom-container:hover .zoom-eye{opacity:1}
-@media(max-width:768px){.zoom-eye{opacity:1}}
+.product-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.img-zoom-container{position:relative;width:100%;height:100%}.img-zoom-container .product-thumb{width:100%;height:100%;object-fit:cover;display:block}.pdp-overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:300;overflow-y:auto}
+.pdp-overlay.open{display:block}
+.pdp-page{max-width:900px;margin:0 auto;padding:16px 20px 60px}
+.pdp-back{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border-strong);color:var(--text-soft);padding:10px 18px;border-radius:999px;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin:14px 0 18px}
+.pdp-back:hover{color:var(--accent);border-color:var(--accent)}
+.pdp-main{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;align-items:start}
+@media(max-width:700px){.pdp-main{grid-template-columns:1fr;padding:16px;gap:16px}}
+.pdp-img-box{background:var(--surface2);border-radius:var(--radius-sm);overflow:hidden}
+.pdp-img-box img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.pdp-info h2{font-family:'Inter',sans-serif;font-size:clamp(20px,4vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.pdp-price{font-family:'Inter',sans-serif;font-size:26px;font-weight:800;color:var(--accent);margin-bottom:14px}
+.pdp-desc{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:22px}
+.pdp-qty{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pdp-qty .qty-controls{background:var(--bg)}
+.pdp-add-btn{flex:1;min-width:180px;padding:12px 18px;background:var(--accent);color:var(--accent-text);border:none;border-radius:999px;font-family:'Inter',sans-serif;font-size:15px;font-weight:800;cursor:pointer}
+.pdp-add-btn:hover{box-shadow:0 4px 14px rgba(37,99,235,.3)}
+.pdp-carousel-wrap{margin-top:30px}
+.pdp-carousel-title{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px}
+.pdp-carousel{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.pdp-carousel-item{flex:0 0 120px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font-family:'Inter',sans-serif}
+.pdp-carousel-item:hover{border-color:var(--accent)}
+.pdp-carousel-item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.pdp-carousel-item .pc-name{font-size:10.5px;font-weight:700;padding:6px 8px 0;line-height:1.3;height:32px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--text)}
+.pdp-carousel-item .pc-price{font-size:11px;font-weight:800;color:var(--accent);padding:2px 8px 8px}
 .product-right{padding:10px 10px 8px;display:flex;flex-direction:column;gap:4px;flex:1}
 .product-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:4px}
 .product-name{font-family:'Inter',sans-serif;font-weight:700;font-size:12px;color:var(--text);line-height:1.3;flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -66,7 +78,8 @@ label .req{color:var(--red);margin-left:2px}
 .qty-btn:hover{background:rgba(37,99,235,.18)}
 .qty-btn:disabled{opacity:.3;cursor:not-allowed}
 .qty-val{min-width:26px;text-align:center;font-family:'Inter',sans-serif;font-weight:800;font-size:14px;color:var(--accent);padding:0 2px;line-height:30px}
-.product-item.in-cart{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 4px 16px rgba(37,99,235,.14)}
+.product-item.in-cart .qty-controls{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 2px 8px rgba(37,99,235,.22);background:var(--accent-dim)}
+.product-item.in-cart .qty-label{color:var(--accent);font-weight:700}
 /* SUMMARY */
 .summary-card{background:var(--surface2);border:1px solid var(--accent);border-radius:var(--radius);padding:20px;margin-bottom:24px}
 .summary-title{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
@@ -75,7 +88,7 @@ label .req{color:var(--red);margin-left:2px}
 .summary-line strong{color:var(--text);font-weight:500;text-align:right}
 .summary-empty{font-size:13px;color:var(--text-muted);font-style:italic;text-align:center;padding:12px 0}
 .submit-btn{width:100%;padding:16px;background:var(--accent);color:var(--accent-text);border:none;border-radius:var(--radius-sm);font-family:'Inter',sans-serif;font-size:16px;font-weight:800;cursor:pointer;letter-spacing:-.01em;transition:all .2s}
-.submit-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,99,235,.25)}
+.submit-btn:hover{box-shadow:0 8px 24px rgba(37,99,235,.25)}
 .submit-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 .field-error{font-size:12px;color:var(--red);margin-top:5px;display:none}
 .field-error.show{display:block}
@@ -115,7 +128,7 @@ label .req{color:var(--red);margin-left:2px}
 .cart-total-label{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .cart-total-val{font-family:'Inter',sans-serif;font-size:1.5rem;font-weight:800;color:var(--gold)}
 .cart-ig-btn{display:block;width:100%;padding:14px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border:1px solid rgba(0,0,0,.12);border-radius:10px;color:#fff;font-family:'Inter',sans-serif;font-size:.92rem;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;letter-spacing:.02em;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 16px rgba(37,99,235,.35)}
-.cart-ig-btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(37,99,235,.5)}
+.cart-ig-btn:hover{box-shadow:0 6px 22px rgba(37,99,235,.5)}
 .cart-note{font-size:.72rem;color:var(--text-muted);text-align:center;margin-top:10px;line-height:1.5}
 .cart-empty{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:.9rem}
 /* CHECKOUT inside drawer */
@@ -135,6 +148,10 @@ label .req{color:var(--red);margin-left:2px}
 .ck-retiro-info strong{color:var(--green)}
 .ck-retiro-link{display:inline-flex;align-items:center;gap:4px;color:var(--green);font-size:.78rem;text-decoration:none;margin-top:6px;font-weight:600}
 .ck-retiro-link:hover{text-decoration:underline}
+.ck-contact-tabs{display:flex;gap:6px;background:var(--surface2);border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:3px;margin-bottom:8px}
+.ck-contact-tab{flex:1;padding:7px;text-align:center;font-size:.78rem;border-radius:6px;cursor:pointer;border:1px solid transparent;background:none;color:var(--text-muted);font-weight:600;font-family:'Inter',sans-serif}
+.ck-contact-tab.active{background:rgba(37,99,235,.12);border:1px solid var(--accent);color:var(--accent)}
+.ck-contact-hint{font-size:.7rem;color:var(--text-muted);margin-top:4px}
 .ck-addr-tabs{display:flex;gap:6px;background:var(--surface);border-radius:8px;padding:3px;margin-bottom:12px}
 .ck-addr-tab{flex:1;padding:7px;text-align:center;font-size:.78rem;border-radius:6px;cursor:pointer;border:1px solid transparent;background:none;color:var(--text-muted);font-weight:600;font-family:'Inter',sans-serif}
 .ck-addr-tab.active{background:rgba(232,200,74,.14);border:1px solid var(--gold);color:var(--gold)}
@@ -161,17 +178,17 @@ label .req{color:var(--red);margin-left:2px}
 .info-btn .info-icon{width:16px;height:16px;background:var(--accent);color:var(--accent-text);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
 .info-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;align-items:center;justify-content:center;padding:20px}
 .info-modal-overlay.open{display:flex}
-.info-modal{background:var(--surface);border:1.5px solid var(--accent);border-radius:16px;padding:28px 24px;max-width:440px;width:100%;position:relative;animation:fadeUp .25s ease}
+.info-modal{background:var(--surface);border:1.5px solid var(--accent);border-radius:16px;padding:28px 24px;max-width:440px;width:100%;position:relative}
 .info-modal h3{font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:800;color:var(--accent);margin-bottom:14px}
 .info-modal p{font-size:14px;color:var(--text-soft);line-height:1.7;margin-bottom:10px}
 .info-modal p:last-of-type{margin-bottom:0}
 .info-modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text-muted);font-size:20px;cursor:pointer;transition:color .2s;line-height:1}
 .info-modal-close:hover{color:var(--text)}
-.img-zoom-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.img-zoom-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:20px}
 .img-zoom-overlay.open{display:flex}
-.img-zoom-inner{position:relative;width:100%;max-width:500px;display:flex;align-items:center;justify-content:center}
-.img-zoom-overlay img{width:100%;max-width:500px;max-height:80vh;border-radius:14px;object-fit:contain;touch-action:pinch-zoom;box-shadow:0 0 60px rgba(37,99,235,.1)}
-.img-zoom-close{position:fixed;top:16px;right:16px;width:40px;height:40px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50%;color:white;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10000}
+.img-zoom-inner{position:relative;width:100%;max-width:420px;background:var(--surface);border:1.5px solid var(--accent);border-radius:16px;padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.img-zoom-overlay img{width:100%;max-height:70vh;border-radius:10px;object-fit:contain;touch-action:pinch-zoom;display:block}
+.img-zoom-close{position:absolute;top:-14px;right:-14px;width:36px;height:36px;background:var(--accent);border:2px solid var(--bg);border-radius:50%;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10000}
 @media(max-width:480px){.head-cart-btn{padding:8px 12px 8px 10px;font-size:.74rem}.head-cart-btn svg{width:16px;height:16px}}
 </style>
 </head>
@@ -189,7 +206,7 @@ label .req{color:var(--red);margin-left:2px}
     <p>Elige tus packs, ingresa tus datos y te contactamos para concretar.</p>
     <div class="notice-bar">
       <div class="dot"></div>
-      Esto es solo una orden de pedido — el pago se coordina por Instagram.
+      Esto es solo una orden de pedido — el pago se coordina por Instagram o WhatsApp.
     </div>
   </div>
 
@@ -209,7 +226,7 @@ label .req{color:var(--red);margin-left:2px}
 
           <div class="product-item" data-product="Pack 55 cartas" data-id="pack-55" data-price="7990" data-stock="10">
             <div class="product-thumb-wrap">
-              <div class="img-zoom-container"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2055%20cartas.png" alt="Pack 55" onerror="this.style.display='none'"><div class="zoom-eye" onclick="event.stopPropagation();openZoom(this.closest('.product-thumb-wrap').querySelector('img').src)"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+              <div class="img-zoom-container" onclick="abrirPDP('pack-55')" style="cursor:pointer"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2055%20cartas.png" alt="Pack 55" onerror="this.style.display='none'"></div>
             </div>
             <div class="product-right">
               <div class="product-top-row"><div class="product-name">Pack 55 cartas</div><div class="product-price">$7.990</div></div>
@@ -227,7 +244,7 @@ label .req{color:var(--red);margin-left:2px}
 
           <div class="product-item" data-product="Pack 55 + HIT" data-id="pack-55-hit" data-price="10990" data-stock="10">
             <div class="product-thumb-wrap">
-              <div class="img-zoom-container"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2055%20+%20HIT.png" alt="Pack 55 + HIT" onerror="this.style.display='none'"><div class="zoom-eye" onclick="event.stopPropagation();openZoom(this.closest('.product-thumb-wrap').querySelector('img').src)"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+              <div class="img-zoom-container" onclick="abrirPDP('pack-55-hit')" style="cursor:pointer"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2055%20+%20HIT.png" alt="Pack 55 + HIT" onerror="this.style.display='none'"></div>
             </div>
             <div class="product-right">
               <div class="product-top-row"><div class="product-name">Pack 55 + HIT ⚡</div><div class="product-price">$10.990</div></div>
@@ -245,7 +262,7 @@ label .req{color:var(--red);margin-left:2px}
 
           <div class="product-item" data-product="Pack 20 Holográficas" data-id="pack-20-holo" data-price="6990" data-stock="10">
             <div class="product-thumb-wrap">
-              <div class="img-zoom-container"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2020%20holograficas.PNG" alt="Pack 20 Holo" onerror="this.style.display='none'"><div class="zoom-eye" onclick="event.stopPropagation();openZoom(this.closest('.product-thumb-wrap').querySelector('img').src)"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+              <div class="img-zoom-container" onclick="abrirPDP('pack-20-holo')" style="cursor:pointer"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2020%20holograficas.PNG" alt="Pack 20 Holo" onerror="this.style.display='none'"></div>
             </div>
             <div class="product-right">
               <div class="product-top-row"><div class="product-name">Pack 20 holográficas</div><div class="product-price">$6.990</div></div>
@@ -263,7 +280,7 @@ label .req{color:var(--red);margin-left:2px}
 
           <div class="product-item" data-product="Pack 20 Holográficas + HIT" data-id="pack-20-holo-hit" data-price="9990" data-stock="10">
             <div class="product-thumb-wrap">
-              <div class="img-zoom-container"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2020%20holo%20+%20HIT.png" alt="Pack 20 Holo + HIT" onerror="this.style.display='none'"><div class="zoom-eye" onclick="event.stopPropagation();openZoom(this.closest('.product-thumb-wrap').querySelector('img').src)"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+              <div class="img-zoom-container" onclick="abrirPDP('pack-20-holo-hit')" style="cursor:pointer"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2020%20holo%20+%20HIT.png" alt="Pack 20 Holo + HIT" onerror="this.style.display='none'"></div>
             </div>
             <div class="product-right">
               <div class="product-top-row"><div class="product-name">Pack 20 holo + HIT ⚡</div><div class="product-price">$9.990</div></div>
@@ -281,7 +298,7 @@ label .req{color:var(--red);margin-left:2px}
 
           <div class="product-item" data-product="Pack 20 Reverse" data-id="pack-20-rev" data-price="5990" data-stock="10">
             <div class="product-thumb-wrap">
-              <div class="img-zoom-container"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2020%20reverse.png" alt="Pack 20 Reverse" onerror="this.style.display='none'"><div class="zoom-eye" onclick="event.stopPropagation();openZoom(this.closest('.product-thumb-wrap').querySelector('img').src)"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+              <div class="img-zoom-container" onclick="abrirPDP('pack-20-rev')" style="cursor:pointer"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2020%20reverse.png" alt="Pack 20 Reverse" onerror="this.style.display='none'"></div>
             </div>
             <div class="product-right">
               <div class="product-top-row"><div class="product-name">Pack 20 reverse</div><div class="product-price">$5.990</div></div>
@@ -299,7 +316,7 @@ label .req{color:var(--red);margin-left:2px}
 
           <div class="product-item" data-product="Pack 20 Reverse + HIT" data-id="pack-20-rev-hit" data-price="8990" data-stock="10">
             <div class="product-thumb-wrap">
-              <div class="img-zoom-container"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2020%20reverse%20+%20HIT.png" alt="Pack 20 Reverse + HIT" onerror="this.style.display='none'"><div class="zoom-eye" onclick="event.stopPropagation();openZoom(this.closest('.product-thumb-wrap').querySelector('img').src)"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+              <div class="img-zoom-container" onclick="abrirPDP('pack-20-rev-hit')" style="cursor:pointer"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2020%20reverse%20+%20HIT.png" alt="Pack 20 Reverse + HIT" onerror="this.style.display='none'"></div>
             </div>
             <div class="product-right">
               <div class="product-top-row"><div class="product-name">Pack 20 reverse + HIT ⚡</div><div class="product-price">$8.990</div></div>
@@ -317,7 +334,7 @@ label .req{color:var(--red);margin-left:2px}
 
           <div class="product-item" data-product="Pack 50 Entrenadores" data-id="pack-entrena" data-price="7990" data-stock="10">
             <div class="product-thumb-wrap">
-              <div class="img-zoom-container"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2050%20entrenadores.png" alt="Pack 50 Entrenadores" onerror="this.style.display='none'"><div class="zoom-eye" onclick="event.stopPropagation();openZoom(this.closest('.product-thumb-wrap').querySelector('img').src)"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+              <div class="img-zoom-container" onclick="abrirPDP('pack-entrena')" style="cursor:pointer"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/pack%2050%20entrenadores.png" alt="Pack 50 Entrenadores" onerror="this.style.display='none'"></div>
             </div>
             <div class="product-right">
               <div class="product-top-row"><div class="product-name">Pack 50 entrenadores</div><div class="product-price">$7.990</div></div>
@@ -335,7 +352,7 @@ label .req{color:var(--red);margin-left:2px}
 
           <div class="product-item" data-product="Pack 55 One Piece" data-id="pack-55-op" data-price="6990" data-stock="10">
             <div class="product-thumb-wrap">
-              <div class="img-zoom-container"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/Pack%2055_One_Piece.jpg" alt="Pack 55 One Piece" onerror="this.style.display='none'"><div class="zoom-eye" onclick="event.stopPropagation();openZoom(this.closest('.product-thumb-wrap').querySelector('img').src)"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+              <div class="img-zoom-container" onclick="abrirPDP('pack-55-op')" style="cursor:pointer"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/Pack%2055_One_Piece.jpg" alt="Pack 55 One Piece" onerror="this.style.display='none'"></div>
             </div>
             <div class="product-right">
               <div class="product-top-row"><div class="product-name">Pack 55 One Piece</div><div class="product-price">$6.990</div></div>
@@ -353,7 +370,7 @@ label .req{color:var(--red);margin-left:2px}
 
           <div class="product-item" data-product="10 cartas HIT" data-id="pack-hit" data-price="29990" data-stock="10">
             <div class="product-thumb-wrap">
-              <div class="img-zoom-container"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/10%20%20cartas%20HIT.png" alt="10 cartas HIT" onerror="this.style.display='none'"><div class="zoom-eye" onclick="event.stopPropagation();openZoom(this.closest('.product-thumb-wrap').querySelector('img').src)"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+              <div class="img-zoom-container" onclick="abrirPDP('pack-hit')" style="cursor:pointer"><img class="product-thumb" src="https://raw.githubusercontent.com/PaldeaGames/Pedidos-Packs/main/10%20%20cartas%20HIT.png" alt="10 cartas HIT" onerror="this.style.display='none'"></div>
             </div>
             <div class="product-right">
               <div class="product-top-row"><div class="product-name">10 cartas HIT 🔥</div><div class="product-price">$29.990</div></div>
@@ -392,7 +409,7 @@ label .req{color:var(--red);margin-left:2px}
   <div class="success-screen" id="successScreen">
     <div class="success-icon">✓</div>
     <h2>¡Pedido recibido!</h2>
-    <p>Te contactaremos pronto por Instagram para coordinar el pago y la entrega.</p>
+    <p>Te contactaremos pronto por Instagram o WhatsApp para coordinar el pago y la entrega.</p>
     <p style="margin-top:8px;font-size:13px;color:var(--text-muted);">Nos contactaremos contigo pronto 👌</p>
     <div class="success-order" id="successOrder"></div>
     <button onclick="location.reload()" style="margin-top:20px;background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--radius-sm);color:var(--text-soft);font-family:'Inter',sans-serif;font-size:13px;padding:10px 20px;cursor:pointer;">Hacer otro pedido</button>
@@ -429,10 +446,29 @@ label .req{color:var(--red);margin-left:2px}
   </div>
 </div>
 
-<div class="img-zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
-  <button class="img-zoom-close" onclick="closeZoom()">✕</button>
-  <div class="img-zoom-inner" onclick="event.stopPropagation()">
-    <img id="zoomImg" src="" alt="zoom">
+<div class="pdp-overlay" id="pdpOverlay">
+  <div class="pdp-page">
+    <button class="pdp-back" onclick="cerrarPDP()">← Volver al menú</button>
+    <div class="pdp-main">
+      <div class="pdp-img-box"><img id="pdpImg" src="" alt="producto"></div>
+      <div class="pdp-info">
+        <h2 id="pdpName"></h2>
+        <div class="pdp-price" id="pdpPrice"></div>
+        <p class="pdp-desc" id="pdpDesc"></p>
+        <div class="pdp-qty">
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="pdpQty(-1)">−</button>
+            <div class="qty-val" id="pdpQtyVal">0</div>
+            <button class="qty-btn" onclick="pdpQty(1)">+</button>
+          </div>
+          <button class="pdp-add-btn" id="pdpAddBtn" onclick="pdpAdd()">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+    <div class="pdp-carousel-wrap">
+      <div class="pdp-carousel-title">Otros productos</div>
+      <div class="pdp-carousel" id="pdpCarousel"></div>
+    </div>
   </div>
 </div>
 
@@ -496,7 +532,7 @@ function updateSummary(){
   container.innerHTML=html;
 }
 
-function abrirCarrito(){CHECKOUT_VIEW='cart';document.getElementById('carrito-panel').classList.add('show');renderCarritoPanel();}
+function abrirCarrito(){CHECKOUT_VIEW='cart';document.getElementById('carrito-panel').classList.add('show');renderCarritoPanel();var b=document.getElementById('cart-body');if(CARRITO.length){setTimeout(function(){b.scrollTop=b.scrollHeight;},60);}}
 function cerrarCarrito(){document.getElementById('carrito-panel').classList.remove('show');}
 
 function renderCarritoPanel(){
@@ -537,13 +573,13 @@ function renderVistaCarrito(){
       +'</div>';
   });
   h+='<div class="cart-total" style="margin:16px 2px 2px;"><span class="cart-total-label">Total del pedido</span><span class="cart-total-val">$'+total.toLocaleString('es-CL')+'</span></div>';
-  h+='<div class="cart-note" style="margin-top:6px;text-align:left;">Completa tus datos acá mismo 👇 y te contactamos por Instagram para coordinar el pago.</div>';
+  h+='<div class="cart-note" style="margin-top:6px;text-align:left;">Completa tus datos acá mismo 👇 y te contactamos por Instagram o WhatsApp para coordinar el pago.</div>';
   h+='<div class="ck-divider"></div>';
   h+='<div id="ckInlineForm"></div>';
   body.innerHTML=h;
   document.getElementById('ckInlineForm').innerHTML=formularioCKHTML()
     +'<button class="ck-submit" id="ck-submit" onclick="enviarPedidoCK()" style="width:100%;margin-top:6px;">Enviar pedido</button>';
-  ckEntregaMode='';ckDireccionMode='domicilio';
+  ckEntregaMode='';ckDireccionMode='domicilio';ckContactoMode='ig';
   restaurarCamposCK(prevState);
 }
 
@@ -580,10 +616,15 @@ function formularioCKHTML(){
     +'<div class="ck-field"><label>Nombre y apellido <span class="req">*</span></label>'
     +'<input type="text" id="ck-nombre" placeholder="Ej: María González">'
     +'<div class="field-error" id="err-ck-nombre">Ingresa tu nombre y apellido.</div></div>'
-    +'<div class="ck-field"><label>Usuario de Instagram <span class="req">*</span></label>'
-    +'<div class="ck-wrap"><span class="ck-prefix">@</span>'
-    +'<input type="text" id="ck-usuario" placeholder="tu_usuario" oninput="this.value=this.value.replace(/@/g,\'\')"></div>'
-    +'<div class="field-error" id="err-ck-usuario">Necesitamos tu usuario para contactarte.</div></div>'
+    +'<div class="ck-field"><label>¿Cómo te contactamos? <span class="req">*</span></label>'
+    +'<div class="ck-contact-tabs">'
+    +'<button type="button" class="ck-contact-tab active" id="ck-tabIG" onclick="setContactoCK(\'ig\')">Instagram</button>'
+    +'<button type="button" class="ck-contact-tab" id="ck-tabWA" onclick="setContactoCK(\'wa\')">WhatsApp</button>'
+    +'</div>'
+    +'<div class="ck-wrap"><span class="ck-prefix" id="ck-contactPrefix">@</span>'
+    +'<input type="text" id="ck-usuario" placeholder="tu_usuario" oninput="contactoInputCK(this)"></div>'
+    +'<div class="ck-contact-hint" id="ck-contactHint">Te escribimos por Instagram para coordinar tu pedido.</div>'
+    +'<div class="field-error" id="err-ck-usuario">Necesitamos tu usuario o número para contactarte.</div></div>'
     +'<div class="ck-field"><label>Correo electrónico <span class="req">*</span></label>'
     +'<input type="email" id="ck-correo-base" placeholder="Ej: maria@gmail.com">'
     +'<div class="field-error" id="err-ck-correo-base">Ingresa un correo válido.</div></div>'
@@ -654,13 +695,13 @@ function renderVistaFormulario(){
   document.getElementById('cart-footer-zone').style.display='none';
   document.getElementById('cart-body').innerHTML=formularioCKHTML()
     +'<div class="ck-row-btns"><button class="ck-back" onclick="volverAlCarrito()">← Volver</button><button class="ck-submit" id="ck-submit" onclick="enviarPedidoCK()">Enviar pedido</button></div>';
-  ckEntregaMode='';ckDireccionMode='domicilio';
+  ckEntregaMode='';ckDireccionMode='domicilio';ckContactoMode='ig';
 }
 var CK_FIELD_IDS=['ck-nombre','ck-usuario','ck-correo-base','ck-retiroDia','ck-retiroHora','ck-rut','ck-celular','ck-correo','ck-dir','ck-dirNum','ck-dirDepto','ck-ciudad','ck-dirCiudad','ck-nomSuc','ck-sucursal','ck-ciudadSuc','ck-ciudadSuc2'];
 function guardarCamposCK(){
   var v={};
   CK_FIELD_IDS.forEach(function(id){var e=document.getElementById(id);if(e)v[id]=e.value;});
-  return {v:v,entrega:ckEntregaMode,dir:ckDireccionMode,horas:(function(){var e=document.getElementById('ck-retiroHora');return e?e.innerHTML:'';})()};
+  return {v:v,entrega:ckEntregaMode,dir:ckDireccionMode,contacto:ckContactoMode,horas:(function(){var e=document.getElementById('ck-retiroHora');return e?e.innerHTML:'';})()};
 }
 function restaurarCamposCK(s){
   if(!s)return;
@@ -676,6 +717,7 @@ function restaurarCamposCK(s){
   });
   if(s.entrega)setEntregaCK(s.entrega);
   if(s.dir)setDireccionCK(s.dir);
+  if(s.contacto)setContactoCK(s.contacto);
 }
 
 function actualizarHorasRetiro(){
@@ -700,6 +742,31 @@ function usarMismoCorreoCK(){
   document.getElementById('err-ck-correo').classList.remove('show');
 }
 
+var ckContactoMode='ig';
+function setContactoCK(m){
+  ckContactoMode=m;
+  var tIG=document.getElementById('ck-tabIG'),tWA=document.getElementById('ck-tabWA');
+  if(tIG)tIG.className='ck-contact-tab'+(m==='ig'?' active':'');
+  if(tWA)tWA.className='ck-contact-tab'+(m==='wa'?' active':'');
+  var pref=document.getElementById('ck-contactPrefix'),inp=document.getElementById('ck-usuario'),hint=document.getElementById('ck-contactHint');
+  if(!pref||!inp)return;
+  if(m==='ig'){
+    pref.textContent='@';inp.placeholder='tu_usuario';
+    inp.removeAttribute('maxlength');inp.removeAttribute('inputmode');
+    inp.value=inp.value.replace(/@/g,'');
+    if(hint)hint.textContent='Te escribimos por Instagram para coordinar tu pedido.';
+  } else {
+    pref.textContent='+56 9';inp.placeholder='12345678';
+    inp.setAttribute('maxlength','8');inp.setAttribute('inputmode','numeric');
+    inp.value=inp.value.replace(/\D/g,'').slice(0,8);
+    if(hint)hint.textContent='Te escribimos por WhatsApp para coordinar tu pedido.';
+  }
+  var err=document.getElementById('err-ck-usuario');if(err)err.classList.remove('show');
+}
+function contactoInputCK(el){
+  if(ckContactoMode==='wa'){el.value=el.value.replace(/\D/g,'').slice(0,8);}
+  else{el.value=el.value.replace(/@/g,'');}
+}
 function setEntregaCK(m){
   ckEntregaMode=m;
   document.getElementById('ck-btnRetiro').className='ck-toggle-btn'+(m==='retiro'?' active-retiro':'');
@@ -739,7 +806,11 @@ function validarFormCK(){
   var ok=true;
   var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   if(!ckVal('ck-nombre')||ckVal('ck-nombre').split(' ').length<2){ckErr('ck-nombre',true);ok=false;}else ckErr('ck-nombre',false);
-  if(!ckVal('ck-usuario')){ckErr('ck-usuario',true);ok=false;}else ckErr('ck-usuario',false);
+  if(ckContactoMode==='wa'){
+    if(!/^[0-9]{8}$/.test(ckVal('ck-usuario'))){ckErr('ck-usuario',true);ok=false;}else ckErr('ck-usuario',false);
+  } else {
+    if(!ckVal('ck-usuario')){ckErr('ck-usuario',true);ok=false;}else ckErr('ck-usuario',false);
+  }
   if(!emailRe.test(ckVal('ck-correo-base'))){ckErr('ck-correo-base',true);ok=false;}else ckErr('ck-correo-base',false);
   if(!ckEntregaMode){ckErr('ck-entrega',true);ok=false;}else ckErr('ck-entrega',false);
   if(ckEntregaMode==='retiro'){
@@ -786,7 +857,7 @@ async function enviarPedidoCK(){
   var orderData={
     id:orderNum,fecha:new Date().toISOString(),
     nombre:ckVal('ck-nombre'),
-    usuario:'@'+ckVal('ck-usuario').replace('@',''),
+    usuario:ckContactoMode==='wa'?'+569'+ckVal('ck-usuario'):'@'+ckVal('ck-usuario').replace('@',''),
     correo_base:ckVal('ck-correo-base'),
     items:orderItems,total:totalPedido,entrega:ckEntregaMode,
     dia:ckEntregaMode==='retiro'?ckVal('ck-retiroDia'):null,
@@ -826,15 +897,76 @@ function renderVistaExito(){
   document.getElementById('cart-body').innerHTML=
     '<div class="success-box"><div class="ok-icon">✓</div>'
     +'<h3>Pedido '+(window.LAST_ORDER_ID||'')+' registrado</h3>'
-    +'<p>Te contactaremos por Instagram para confirmar y coordinar el pago.</p>'
+    +'<p>Te contactaremos por Instagram o WhatsApp para confirmar y coordinar el pago.</p>'
     +'<button class="ck-back" style="margin-top:18px" onclick="cerrarCarrito()">Cerrar</button></div>';
 }
 
 function abrirInfoPacks(){document.getElementById('infoModal').classList.add('open');}
 function cerrarInfoPacks(){document.getElementById('infoModal').classList.remove('open');}
-function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomOverlay').classList.add('open');}
-function closeZoom(){document.getElementById('zoomOverlay').classList.remove('open');}
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){cerrarInfoPacks();closeZoom();cerrarCarrito();}});
+var pdpId=null;
+function abrirPDP(id){
+  var el=document.querySelector('[data-id="'+id+'"]');
+  if(!el) return;
+  pdpId=id;
+  var img=el.querySelector('.product-thumb');
+  document.getElementById('pdpImg').src=img?img.src:'';
+  document.getElementById('pdpName').textContent=el.dataset.product;
+  document.getElementById('pdpPrice').textContent='$'+(parseInt(el.dataset.price)||0).toLocaleString('es-CL');
+  document.getElementById('pdpDesc').textContent=el.querySelector('.product-desc').textContent;
+  var inCart=CARRITO.find(function(c){return c.id===id;});
+  document.getElementById('pdpQtyVal').textContent=inCart?inCart.qty:0;
+  document.getElementById('pdpAddBtn').textContent='Agregar al carrito';
+  var h='';
+  document.querySelectorAll('.product-item').forEach(function(p){
+    if(p.dataset.id===id) return;
+    var pm=p.querySelector('.product-thumb');
+    h+='<button class="pdp-carousel-item" onclick="abrirPDP(\''+p.dataset.id+'\')">'
+      +(pm?'<img src="'+pm.src+'" alt="">':'')
+      +'<div class="pc-name">'+p.dataset.product+'</div>'
+      +'<div class="pc-price">$'+(parseInt(p.dataset.price)||0).toLocaleString('es-CL')+'</div>'
+      +'</button>';
+  });
+  document.getElementById('pdpCarousel').innerHTML=h;
+  var ov=document.getElementById('pdpOverlay');
+  ov.classList.add('open');
+  ov.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function cerrarPDP(){
+  document.getElementById('pdpOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function pdpQty(d){
+  var vEl=document.getElementById('pdpQtyVal');
+  var v=parseInt(vEl.textContent)+d;
+  if(v<0)v=0;
+  var el=document.querySelector('[data-id="'+pdpId+'"]');
+  var max=el?(parseInt(el.dataset.stock)||10):10;
+  if(v>max)v=max;
+  vEl.textContent=v;
+}
+function pdpAdd(){
+  var v=parseInt(document.getElementById('pdpQtyVal').textContent);
+  if(v<=0)v=1;
+  var el=document.querySelector('[data-id="'+pdpId+'"]');
+  if(!el)return;
+  el.querySelector('.qty-val').textContent=v;
+  el.classList.toggle('in-cart',v>0);
+  var nombre=el.dataset.product;
+  var precio=parseInt(el.dataset.price);
+  var imgEl=el.querySelector('.product-thumb');
+  var idx=CARRITO.findIndex(function(c){return c.id===pdpId;});
+  if(idx<0)CARRITO.push({id:pdpId,nombre:nombre,precio:precio,qty:v,img:imgEl?imgEl.src:''});
+  else CARRITO[idx].qty=v;
+  document.getElementById('pdpQtyVal').textContent=v;
+  actualizarCarritoBtn();
+  updateSummary();
+  document.getElementById('stepResumen').style.display=CARRITO.length?'block':'none';
+  var btn=document.getElementById('pdpAddBtn');
+  btn.textContent='Agregado al carrito';
+  setTimeout(function(){if(pdpId)document.getElementById('pdpAddBtn').textContent='Agregar al carrito';},1500);
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){cerrarInfoPacks();cerrarPDP();cerrarCarrito();}});
 
 function cargarInventario(){
   fetch(SCRIPT_URL+'?carpeta=PPG')
